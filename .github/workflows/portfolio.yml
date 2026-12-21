@@ -30,7 +30,12 @@ jobs:
           python -m unittest discover -s examples/dqx -v
           python -m unittest discover -s examples/sql -v
           python examples/verify_site.py
-          python examples/dqx/recovery.py
+          python examples/dqx/recovery.py | diff -u examples/dqx/trace.json -
+          python examples/spark/check_results.py
+      - name: Compile the Azure storage design without deploying it
+        run: |
+          az bicep build --file examples/azure/main.bicep --stdout > "$RUNNER_TEMP/storage.json"
+          python -m json.tool "$RUNNER_TEMP/storage.json" > /dev/null
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

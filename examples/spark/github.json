@@ -1,0 +1,70 @@
+{
+  "environment": "Apache Spark local[2], 4 shuffle partitions configured",
+  "finished_utc": "2026-12-21T12:12:30+00:00",
+  "spark_version": "4.0.1",
+  "python_version": "3.12.16",
+  "inputs": {
+    "policies": 100000,
+    "claims": 1000000
+  },
+  "checks": {
+    "policies": 100000,
+    "premium_usd": 54950000,
+    "paid_usd": 74500000,
+    "without_claims": 50000,
+    "allocation_errors": 0
+  },
+  "warmups_per_strategy": 1,
+  "trials": [
+    {
+      "round": 1,
+      "strategy": "group_first",
+      "elapsed_ms": 767.433
+    },
+    {
+      "round": 1,
+      "strategy": "join_first",
+      "elapsed_ms": 1022.138
+    },
+    {
+      "round": 2,
+      "strategy": "join_first",
+      "elapsed_ms": 761.554
+    },
+    {
+      "round": 2,
+      "strategy": "group_first",
+      "elapsed_ms": 504.028
+    },
+    {
+      "round": 3,
+      "strategy": "group_first",
+      "elapsed_ms": 382.907
+    },
+    {
+      "round": 3,
+      "strategy": "join_first",
+      "elapsed_ms": 720.735
+    },
+    {
+      "round": 4,
+      "strategy": "join_first",
+      "elapsed_ms": 747.254
+    },
+    {
+      "round": 4,
+      "strategy": "group_first",
+      "elapsed_ms": 407.273
+    }
+  ],
+  "median_ms": {
+    "join_first": 754.404,
+    "group_first": 455.651
+  },
+  "limitations": [
+    "Wall time covers Spark SQL planning, synthetic generation, join, aggregation, audit and collection.",
+    "Session start, external storage and production ingestion are excluded.",
+    "No explicit caching. Optimizer, warm state, platform caching and available resources can affect timings.",
+    "Small balanced fixture with fixed claim counts. No production speedup is inferred."
+  ]
+}

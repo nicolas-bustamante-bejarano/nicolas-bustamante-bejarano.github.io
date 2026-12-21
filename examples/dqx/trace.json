@@ -1,0 +1,67 @@
+[
+  {
+    "attempt": 1,
+    "batch": 1,
+    "status": "published",
+    "rows": 4,
+    "errors": 0,
+    "warnings": 0,
+    "mismatches": 0,
+    "alert": null,
+    "version": 1,
+    "published_rows": 4,
+    "published_cents": 250000
+  },
+  {
+    "attempt": 2,
+    "batch": 2,
+    "status": "held",
+    "rows": 4,
+    "errors": 0,
+    "warnings": 0,
+    "mismatches": 2,
+    "alert": "segment_mismatch",
+    "version": 1,
+    "published_rows": 4,
+    "published_cents": 250000
+  },
+  {
+    "attempt": 3,
+    "batch": 2,
+    "status": "failed",
+    "rows": 4,
+    "errors": 0,
+    "warnings": 0,
+    "mismatches": 0,
+    "alert": "write_interrupted",
+    "version": 1,
+    "published_rows": 4,
+    "published_cents": 250000
+  },
+  {
+    "attempt": 4,
+    "batch": 2,
+    "status": "published",
+    "rows": 4,
+    "errors": 0,
+    "warnings": 0,
+    "mismatches": 0,
+    "alert": null,
+    "version": 2,
+    "published_rows": 4,
+    "published_cents": 250000
+  },
+  {
+    "attempt": 5,
+    "batch": 2,
+    "status": "skipped",
+    "rows": 4,
+    "errors": 0,
+    "warnings": 0,
+    "mismatches": 0,
+    "alert": null,
+    "version": 2,
+    "published_rows": 4,
+    "published_cents": 250000
+  }
+]
