@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nicolas-bustamante-bejarano.github.io/sitemap.xml
