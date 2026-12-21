@@ -27,7 +27,6 @@ document.addEventListener('keydown', e => {
       menu.focus()
     } else if (!e.shiftKey && document.activeElement === nav.lastElementChild) {
       toggleMenu(false)
-      menu.focus()
     }
   }
 })
