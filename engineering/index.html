@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipeline tests & benchmarks | Nicolas Bustamante</title>
+<meta name="description" content="Compare two joins I ran on a million claims in Databricks, replay a failed write and inspect the GitHub Actions workflow and Azure infrastructure template.">
+<meta name="theme-color" content="#08080b">
+<link rel="canonical" href="https://nicolas-bustamante-bejarano.github.io/engineering/">
+<link rel="icon" href="/assets/nb.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Nicolas Bustamante">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pipeline tests & benchmarks | Nicolas Bustamante">
+<meta property="og:description" content="Compare two joins I ran on a million claims in Databricks, replay a failed write and inspect the GitHub Actions workflow and Azure infrastructure template.">
+<meta property="og:url" content="https://nicolas-bustamante-bejarano.github.io/engineering/">
+<meta property="og:image" content="https://nicolas-bustamante-bejarano.github.io/previews/layers.jpg">
+<meta property="og:image:alt" content="Three layers of a data pipeline">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="/styles.css?v=0adfc0892a">
+<link rel="stylesheet" href="/engineering/report.css?v=bfc2ff9148"><script src="/engineering/report.js?v=2514d413ac" defer></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pipeline tests & benchmarks","description":"Compare two joins I ran on a million claims in Databricks, replay a failed write and inspect the GitHub Actions workflow and Azure infrastructure template.","url":"https://nicolas-bustamante-bejarano.github.io/engineering/","image":"https://nicolas-bustamante-bejarano.github.io/previews/layers.jpg","author":{"@context":"https://schema.org","@type":"Person","name":"Nicolas Bustamante","jobTitle":"Data Engineer","url":"https://nicolas-bustamante-bejarano.github.io/","worksFor":{"@type":"Organization","name":"Zurich Insurance Canada"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Toronto Metropolitan University"},"sameAs":["https://www.linkedin.com/in/nicolas-bustamante-0443201a1/","https://github.com/nicolas-bustamante-bejarano"],"homeLocation":{"@type":"City","name":"Toronto, Canada"}}}</script>
+<script src="/site.js?v=032db18bd3" defer></script>
+</head><body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="container topbar">
+ <a class="home" href="/" aria-label="Nicolas Bustamante, home"><svg viewBox="0 0 68 34" class="mark" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 2h7.1l14.3 19.1V2h7.1v30h-7.1L8.1 13v19H1zM32.5 2h13q10.6 0 10.6 8.1 0 4.4-4.1 6.1 5.7 1.3 5.7 7.2 0 8.6-11.2 8.6h-14zm7.1 5.8v6.1h5.9q3.6 0 3.6-3.1 0-3-3.9-3zm0 11.5v6.9h6.8q4.1 0 4.1-3.4 0-3.5-4.2-3.5z"/><circle cx="63.5" cy="28.5" r="3.7" fill="#bca6ff"/></svg></a>
+ <nav id="mainnav" aria-label="Main navigation">
+   <a href="/#work">Work</a><a href="/engineering/">Engineering</a><a href="/#experience">Experience</a><a href="/#about">About</a>
+ </nav>
+ <div class="social">
+   <a class="git" href="https://github.com/nicolas-bustamante-bejarano" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.34-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04a4.47 4.47 0 0 1 1.18 3.09c0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+   <a class="btn outline" href="https://www.linkedin.com/in/nicolas-bustamante-0443201a1/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm2 8.3V20h3.2V9.3ZM6.6 4a1.87 1.87 0 1 0 .01 3.74A1.87 1.87 0 0 0 6.6 4Zm4.1 5.3V20h3.2v-5.4c0-1.5.4-2.7 2-2.7s1.8 1.5 1.8 2.8V20H21v-6.1c0-3-1-4.9-4-4.9a3.6 3.6 0 0 0-3.2 1.7V9.3Z"/></svg>LinkedIn</a>
+   <button id="menutoggle" aria-label="Open navigation" aria-controls="mainnav" aria-expanded="false" hidden><span></span><span></span></button>
+ </div>
+</div></header><main class="container eng" id="main">
+ <section class="e-intro">
+  <p class="eyebrow">Data engineering &nbsp; / &nbsp; Nicolas Bustamante</p>
+  <h1>Pipeline tests &amp; benchmarks<span>.</span></h1>
+  <p>How much does the order of a join matter? What happens if a write fails mid-batch? I tested both questions using sample insurance data.</p>
+  <div class="jump"><a href="#benchmark">Spark benchmark <span aria-hidden="true">↓</span></a><a href="#recovery">Failure recovery <span aria-hidden="true">↓</span></a><a href="#delivery">CI/CD <span aria-hidden="true">↓</span></a><a href="#azure">Azure design <span aria-hidden="true">↓</span></a></div>
+ </section>
+ <section class="e-part" id="benchmark">
+   <p class="eyebrow"><span>01</span>Spark SQL</p>
+   <h2>One million claims, two joins</h2>
+   <p>I joined one million claims to 100,000 policies. One query joins the records and then groups them. The other totals the claims first, reducing the join output from 1,050,000 rows to 100,000.</p>
+   <div class="measure-box" data-switch>
+    <div class="measure-head"><h3>Median runtime</h3>
+    <div class="switch" role="group" aria-label="Benchmark environment"><button type="button" data-choice="databricks" aria-pressed="true">Databricks</button><button type="button" data-choice="github" aria-pressed="false">GitHub Actions</button></div></div>
+    <div aria-live="polite"><div class="measurement" data-plot="databricks">
+   <p class="context">Databricks Free Edition · Serverless · Spark 4.2.0</p>
+   <div class="reading">
+    <div class="series-list"><div class="series a"><p>Join first<b>804 ms</b></p><div aria-hidden="true"><i style="width:80.3911%"></i></div></div><div class="series b"><p>Group first<b>772 ms</b></p><div aria-hidden="true"><i style="width:77.1646%"></i></div></div></div>
+    <div class="delta"><b>4.0%</b><p>lower median time with grouping first. It finished sooner in 3 of 4 trials.</p></div>
+   </div>
+   <details class="samples"><summary>See all four trials <span aria-hidden="true">+</span></summary>
+    <table><caption class="sr">Elapsed wall time in milliseconds</caption><thead><tr><th>Trial</th><th>Join first</th><th>Group first</th></tr></thead>
+    <tbody><tr><th scope="row">1</th><td>893.5 ms</td><td>1023.7 ms</td></tr><tr><th scope="row">2</th><td>798.3 ms</td><td>754.1 ms</td></tr><tr><th scope="row">3</th><td>809.5 ms</td><td>789.2 ms</td></tr><tr><th scope="row">4</th><td>720.4 ms</td><td>705.0 ms</td></tr></tbody></table>
+    <p>Each strategy got one warm-up. I alternated the order across four timed pairs and included the final accuracy check in every measurement. Timing excludes session startup and external storage.</p>
+   </details>
+   <div class="proof"><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/spark/policy_benchmark.py" target="_blank" rel="noopener noreferrer">Source notebook<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/spark/databricks.json" target="_blank" rel="noopener noreferrer">Raw timings<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/spark/README.md" target="_blank" rel="noopener noreferrer">Method<span aria-hidden="true">↗</span></a></div>
+  </div><div class="measurement" data-plot="github" hidden>
+   <p class="context">GitHub Actions · Two local Spark threads · Spark 4.0.1</p>
+   <div class="reading">
+    <div class="series-list"><div class="series a"><p>Join first<b>754 ms</b></p><div aria-hidden="true"><i style="width:75.4404%"></i></div></div><div class="series b"><p>Group first<b>456 ms</b></p><div aria-hidden="true"><i style="width:45.5651%"></i></div></div></div>
+    <div class="delta"><b>39.6%</b><p>lower median time with grouping first. It finished sooner in 4 of 4 trials.</p></div>
+   </div>
+   <details class="samples"><summary>See all four trials <span aria-hidden="true">+</span></summary>
+    <table><caption class="sr">Elapsed wall time in milliseconds</caption><thead><tr><th>Trial</th><th>Join first</th><th>Group first</th></tr></thead>
+    <tbody><tr><th scope="row">1</th><td>1022.1 ms</td><td>767.4 ms</td></tr><tr><th scope="row">2</th><td>761.6 ms</td><td>504.0 ms</td></tr><tr><th scope="row">3</th><td>720.7 ms</td><td>382.9 ms</td></tr><tr><th scope="row">4</th><td>747.3 ms</td><td>407.3 ms</td></tr></tbody></table>
+    <p>Each strategy got one warm-up. I alternated the order across four timed pairs and included the final accuracy check in every measurement. Timing excludes session startup and external storage.</p>
+   </details>
+   <div class="proof"><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/spark/policy_benchmark.py" target="_blank" rel="noopener noreferrer">Source notebook<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/spark/github.json" target="_blank" rel="noopener noreferrer">Raw timings<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/actions/runs/50797699657" target="_blank" rel="noopener noreferrer">Run summary<span aria-hidden="true">↗</span></a></div>
+  </div></div>
+   </div>
+   <div class="insight"><p><strong>What I checked</strong> Both queries preserved all 50,000 policies without claims. Every timed trial matched the expected premium and payment for each policy.</p>
+   <p><strong>What I’d keep</strong> I’d group claims first to give each policy one row. On Databricks, the median difference was only 32 ms and the first trial went the other way. I’d test skew and storage reads before projecting a saving.</p></div>
+   <p class="fine">Measured on 21 December 2026. Compare strategies within each environment. The two runners use different compute and Spark versions.</p>
+ </section>
+ <section class="e-part" id="recovery">
+   <p class="eyebrow"><span>02</span>Monitoring &amp; recovery</p>
+   <h2>What do readers see when a job fails?</h2>
+   <p>I ran a five-step recovery test using Python and SQLite. Select an attempt to inspect the audit log and the report that stayed visible.</p>
+   <div class="logbook" data-switch>
+  <div class="attempts" role="group" aria-label="Publication attempt"><button aria-pressed="false" data-choice="t0" type="button"><span>01</span><strong>Baseline</strong><small class="state published">published</small></button><button aria-pressed="false" data-choice="t1" type="button"><span>02</span><strong>Bad data</strong><small class="state held">held</small></button><button aria-pressed="true" data-choice="t2" type="button"><span>03</span><strong>Write failure</strong><small class="state failed">failed</small></button><button aria-pressed="false" data-choice="t3" type="button"><span>04</span><strong>Retry</strong><small class="state published">published</small></button><button aria-pressed="false" data-choice="t4" type="button"><span>05</span><strong>Replay</strong><small class="state skipped">skipped</small></button></div>
+  <div aria-live="polite" aria-atomic="true"><div class="trace" data-plot="t0" hidden>
+   <div><p class="minor">Attempt 1 &nbsp;·&nbsp; Batch 1</p><h3>The first report goes live</h3><p>Four policies pass the checks. Readers see version 1, including two Auto premiums of $650 and $550.</p></div>
+   <dl><div><dt>Visible report</dt><dd>Version 1</dd></div><div><dt>Published rows</dt><dd>4</dd></div><div><dt>Premium</dt><dd>$2,500</dd></div><div><dt>Audit alert</dt><dd class="mono ">None</dd></div></dl>
+  </div><div class="trace" data-plot="t1" hidden>
+   <div><p class="minor">Attempt 2 &nbsp;·&nbsp; Batch 2</p><h3>Two errors cancel out</h3><p>The total still matches, but Auto is $250 over and Home is $250 under. The job holds the batch and records both mismatches.</p></div>
+   <dl><div><dt>Visible report</dt><dd>Version 1</dd></div><div><dt>Published rows</dt><dd>4</dd></div><div><dt>Premium</dt><dd>$2,500</dd></div><div><dt>Audit alert</dt><dd class="mono attention">segment_mismatch</dd></div></dl>
+  </div><div class="trace" data-plot="t2">
+   <div><p class="minor">Attempt 3 &nbsp;·&nbsp; Batch 2</p><h3>A write stops after one row</h3><p>I interrupt the corrected batch after its first insert. SQLite rolls back the partial write. Readers still see all four original policies.</p></div>
+   <dl><div><dt>Visible report</dt><dd>Version 1</dd></div><div><dt>Published rows</dt><dd>4</dd></div><div><dt>Premium</dt><dd>$2,500</dd></div><div><dt>Audit alert</dt><dd class="mono attention">write_interrupted</dd></div></dl>
+  </div><div class="trace" data-plot="t3" hidden>
+   <div><p class="minor">Attempt 4 &nbsp;·&nbsp; Batch 2</p><h3>The retry publishes once</h3><p>The same corrected batch commits with its audit entry. The two Auto premiums now read $700 and $500. The total is unchanged.</p></div>
+   <dl><div><dt>Visible report</dt><dd>Version 2</dd></div><div><dt>Published rows</dt><dd>4</dd></div><div><dt>Premium</dt><dd>$2,500</dd></div><div><dt>Audit alert</dt><dd class="mono ">None</dd></div></dl>
+  </div><div class="trace" data-plot="t4" hidden>
+   <div><p class="minor">Attempt 5 &nbsp;·&nbsp; Batch 2</p><h3>A duplicate arrives</h3><p>The batch ID and policy rows match the published version. The job logs the attempt and skips the write. No extra rows appear.</p></div>
+   <dl><div><dt>Visible report</dt><dd>Version 2</dd></div><div><dt>Published rows</dt><dd>4</dd></div><div><dt>Premium</dt><dd>$2,500</dd></div><div><dt>Audit alert</dt><dd class="mono ">None</dd></div></dl>
+  </div></div></div>
+   <p class="fine">This replay uses output from the test run. Alerts are audit records. A scheduler would also need to flag a job that stops before it can log a failure.</p>
+   <div class="proof"><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/dqx/recovery.py" target="_blank" rel="noopener noreferrer">Recovery code<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/dqx/trace.json" target="_blank" rel="noopener noreferrer">Audit log<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/dqx/test_recovery.py" target="_blank" rel="noopener noreferrer">Failure tests<span aria-hidden="true">↗</span></a><a href="/dqx/#demo">Try the DQX checks<span aria-hidden="true">→</span></a></div>
+ </section>
+ <section class="e-part" id="delivery">
+   <p class="eyebrow"><span>03</span>Continuous integration &amp; delivery</p>
+   <h2>What has to pass before I publish?</h2>
+   <p>GitHub Actions tests pull requests and changes to main. Only a passing run on main can deploy the portfolio to GitHub Pages.</p>
+   <ol class="stages">
+   <li><span>01</span><h3>Test the data</h3><p>Run the Python and SQL tests for reporting rules, retries and joins. Check the site’s links and compile the Azure template.</p></li>
+   <li><span>02</span><h3>Verify in Spark</h3><p>Audit both queries. Run Databricks Labs DQX on local Spark and compare four batches with the Python reference. Only the workspace client is mocked.</p></li>
+   <li><span>03</span><h3>Publish the site</h3><p>Package the tested commit. A separate job gets permission to publish it to Pages. If a check fails, the previous version stays online.</p></li>
+   </ol>
+   <div class="proof"><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/actions/workflows/portfolio.yml" target="_blank" rel="noopener noreferrer">Workflow runs<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/.github/workflows/portfolio.yml" target="_blank" rel="noopener noreferrer">Workflow YAML<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/dqx/check_spark.py" target="_blank" rel="noopener noreferrer">DQX check<span aria-hidden="true">↗</span></a></div>
+ </section>
+ <section class="e-part" id="azure">
+   <p class="eyebrow"><span>04</span>Cloud architecture</p>
+   <h2>Separate raw, rejected and approved data</h2>
+   <p>For an Azure deployment, I’d give the job read access to incoming files and separate locations for approved and rejected records. That keeps source files available for a replay.</p>
+   <div class="blueprint">
+    <div class="flow" role="img" aria-label="Azure Databricks reads landing files from ADLS Gen2, checks them with DQX and writes approved data to curated storage or rejected records to quarantine.">
+    <div class="node"><span>Read only</span><b>Landing</b></div><i aria-hidden="true">→</i>
+    <div class="node compute"><span>Azure Databricks</span><b>PySpark + DQX</b></div><i aria-hidden="true">→</i>
+    <div class="destinations"><div class="node"><span>Approved</span><b>Curated</b></div><div class="node"><span>Rejected</span><b>Quarantine</b></div></div></div>
+    <p>ADLS Gen2 &nbsp;·&nbsp; Managed identity &nbsp;·&nbsp; Container permissions</p>
+   </div>
+   <p class="fine">Reference design. The Bicep template defines storage, an access connector and role assignments. Private networking and Unity Catalog setup are separate steps. I haven’t provisioned these Azure resources.</p>
+   <div class="proof"><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/azure/main.bicep" target="_blank" rel="noopener noreferrer">Bicep template<span aria-hidden="true">↗</span></a><a href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/azure/README.md" target="_blank" rel="noopener noreferrer">Permissions &amp; setup<span aria-hidden="true">↗</span></a></div>
+ </section>
+ <div class="next"><a href="/#work" class="btn outline">All work</a><a class="other" href="/dqx/"><small>Zurich Canada</small>Data quality with DQX</a></div>
+ </main><footer><div class="container"><div class="footline"><a class="home" href="/" aria-label="Nicolas Bustamante, home"><svg viewBox="0 0 68 34" class="mark" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 2h7.1l14.3 19.1V2h7.1v30h-7.1L8.1 13v19H1zM32.5 2h13q10.6 0 10.6 8.1 0 4.4-4.1 6.1 5.7 1.3 5.7 7.2 0 8.6-11.2 8.6h-14zm7.1 5.8v6.1h5.9q3.6 0 3.6-3.1 0-3-3.9-3zm0 11.5v6.9h6.8q4.1 0 4.1-3.4 0-3.5-4.2-3.5z"/><circle cx="63.5" cy="28.5" r="3.7" fill="#bca6ff"/></svg></a><span>© 2026 Nicolas Bustamante</span></div><div class="footlinks"><a href="https://github.com/nicolas-bustamante-bejarano" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/nicolas-bustamante-0443201a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#top">Back to top</a></div></div></footer></body></html>

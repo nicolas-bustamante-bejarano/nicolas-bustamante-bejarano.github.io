@@ -4,6 +4,12 @@
 
 I work on Databricks pipelines, SQL data models and data quality at Zurich Canada. I built the Databricks Labs DQX framework our team uses across all our pipelines. The public examples use sample data and contain no employer datasets or code.
 
+## [Pipeline tests and benchmarks](https://nicolas-bustamante-bejarano.github.io/engineering/)
+
+On Databricks Free Edition, I measured a median of 804 ms for joining first and 772 ms for grouping first. The gap was small and one trial reversed the result. [Recorded trials](examples/spark/databricks.json) · [Method](examples/spark/README.md)
+
+The [GitHub Actions workflow](.github/workflows/portfolio.yml) validates Python, SQL, recovery logs, saved timings and site links. It compiles the [Azure storage template](examples/azure/), runs Spark and checks DQX against the reference implementation. A successful main run publishes the tested portfolio to Pages. [Inspect the runs](https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/actions/workflows/portfolio.yml).
+
 ## Engineering examples
 
 | Example | What to inspect | Code and tests |
