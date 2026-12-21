@@ -1,0 +1,34 @@
+.quality>p{color:#c7c6d2;max-width:65ch}
+.dq-options{display:flex;gap:7px;flex-wrap:wrap;margin:1.6rem 0 1.5rem}
+.dq-options button{border:1px solid #383843;color:#dfdfe7;min-height:44px;padding:8px 17px;border-radius:30px;font-size:1rem}
+.dq-options button:hover{background:#24242c}
+.dq-options button[aria-pressed=true]{color:#120b23;background:var(--accent);border-color:var(--accent);font-weight:550}
+.dq-view{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(25px,3vw,54px);background:#111117;border:1px solid #32323c;border-radius:18px;padding:clamp(22px,3.2vw,48px);font-variant-numeric:tabular-nums}
+.dq-view table{align-self:center;width:100%;border-collapse:collapse}
+.dq-view th,.dq-view td{font-size:1.02rem;padding:10px 3px;text-align:right;white-space:nowrap}
+.dq-view th{text-align:left;font-weight:450}
+.dq-view thead th{color:var(--quiet);font-size:.94rem;text-align:right}
+.dq-view thead th:first-child{text-align:left}
+.dq-view tbody tr{border-top:1px solid #2f2f39}
+.dq-view tfoot{border-top:1px solid #666573;color:#e2d5ff}
+.dq-view tfoot th,.dq-view tfoot td{font-weight:600}
+.dq-view .variance{color:#ffbe85}
+.dq-view .result{display:flex;flex-direction:column;justify-content:center;border-left:1px solid #353540;padding-left:clamp(25px,3vw,54px)}
+.dq-view .result p{font-size:1.03rem;color:#cdccd7}
+.dq-view .result strong{display:block;margin-bottom:.6rem;color:#ffc292;font-size:clamp(1.5rem,2.6vw,2.12rem);line-height:1.12;letter-spacing:-.04em}
+.dq-view .result.release strong{color:#8ae4c6}
+.dq-view .result .counts{color:var(--muted);margin-bottom:12px;font-size:.96rem}
+.quality p.method{font-size:.96rem;color:var(--quiet);margin-top:20px;max-width:85ch}
+@media(max-width:930px){
+ .dq-view{grid-template-columns:minmax(0,1fr);gap:20px}
+ .dq-view .result{padding:20px 0 0;border-left:none;border-top:1px solid #353540}
+}
+@media(max-width:540px){
+ .dq-view{padding:18px 13px}
+ .dq-view th,.dq-view td{font-size:.94rem;padding:10px 2px}
+ .dq-view thead th{font-size:.88rem}
+ .dq-options{display:grid;grid-template-columns:auto auto;gap:8px}
+ .dq-options button{font-size:.91rem;padding:8px}
+ .dq-view .result{padding:16px 4px 4px}
+}
+@media(max-width:360px){.dq-view{padding:11px 7px}.dq-view th,.dq-view td,.dq-view thead th{font-size:.855rem;letter-spacing:-.025em}}

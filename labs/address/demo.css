@@ -1,0 +1,24 @@
+.addresses.lab {padding-block:clamp(28px,4vw,58px)}
+.addresses h2 {font-size:clamp(1.75rem,3vw,2.3rem);text-wrap:balance}
+.addresses .ad-intro {color:var(--quiet);margin:12px 0 24px}
+.addresses .ad-panel {display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(24px,4vw,54px)}
+.addresses .ad-options {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}
+.addresses .ad-options button {color:#dedde7;flex:1;min-height:44px;border:1px solid #474653;border-radius:100px;padding:6px 9px;line-height:1.2;font-weight:500;font-size:.96rem}
+.addresses .ad-options button:hover {border-color:var(--accent)}
+.addresses .ad-options button[aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:#100e17;font-weight:600}
+.addresses .ad-map {width:100%;height:auto;border-radius:14px;border:1px solid #393746}
+.addresses .ad-result {max-width:32rem}
+.addresses .ad-count {color:var(--accent);font-size:1rem;font-variant-numeric:tabular-nums}
+.addresses .ad-result h3 {font-size:clamp(1.5rem,2.4vw,2rem);margin:7px 0 12px;letter-spacing:-.03em}
+.addresses .ad-why {color:#d2d1db;line-height:1.5}
+.addresses dl {margin:20px 0 0}
+.addresses dl div {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:11px 0;border-top:1px solid #34333c;font-size:1rem}
+.addresses dl dt {color:#d4d3dd}
+.addresses dl dd {margin:0;font-weight:550;font-variant-numeric:tabular-nums}
+.addresses .ad-note {margin-top:20px;color:var(--quiet);font-size:.95rem;line-height:1.55;max-width:85ch}
+@media(max-width:740px) {
+  .addresses .ad-panel {grid-template-columns:1fr;gap:23px}
+  .addresses .ad-intro,.addresses .ad-why {font-size:1rem}
+  .addresses dl {margin-top:15px}
+  .addresses .ad-options button {font-size:.91rem;padding-inline:5px}
+}

@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Taxi trips and economic data | Nicolas Bustamante</title>
-<meta name="description" content="I prototyped a Databricks pipeline that reloads taxi trip files without double-counting rides and keeps past economic releases intact.">
+<title>Reloading data without duplicate trips | Nicolas Bustamante</title>
+<meta name="description" content="I designed a Databricks ingestion prototype that replaces a month of taxi trips on rerun and preserves revised economic releases.">
 <meta name="theme-color" content="#08080b">
 <link rel="canonical" href="https://nicolas-bustamante-bejarano.github.io/fleetplan/">
 <link rel="icon" href="/assets/nb.svg" type="image/svg+xml">
 <meta property="og:site_name" content="Nicolas Bustamante">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Taxi trips and economic data | Nicolas Bustamante">
-<meta property="og:description" content="I prototyped a Databricks pipeline that reloads taxi trip files without double-counting rides and keeps past economic releases intact.">
+<meta property="og:title" content="Reloading data without duplicate trips | Nicolas Bustamante">
+<meta property="og:description" content="I designed a Databricks ingestion prototype that replaces a month of taxi trips on rerun and preserves revised economic releases.">
 <meta property="og:url" content="https://nicolas-bustamante-bejarano.github.io/fleetplan/">
 <meta property="og:image" content="https://nicolas-bustamante-bejarano.github.io/previews/taxi.jpg">
 <meta property="og:image:alt" content="Illustration of a yellow New York taxi viewed from above">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="/styles.css?v=a0e11db33b">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Taxi trips and economic data","description":"I prototyped a Databricks pipeline that reloads taxi trip files without double-counting rides and keeps past economic releases intact.","url":"https://nicolas-bustamante-bejarano.github.io/fleetplan/","image":"https://nicolas-bustamante-bejarano.github.io/previews/taxi.jpg","author":{"@context":"https://schema.org","@type":"Person","name":"Nicolas Bustamante","jobTitle":"Data Engineer","url":"https://nicolas-bustamante-bejarano.github.io/","worksFor":{"@type":"Organization","name":"Zurich Insurance Canada"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Toronto Metropolitan University"},"sameAs":["https://www.linkedin.com/in/nicolas-bustamante-0443201a1/","https://github.com/nicolas-bustamante-bejarano"],"homeLocation":{"@type":"City","name":"Toronto, Canada"}}}</script>
-<script src="/site.js?v=930d5e392c" defer></script>
+<link rel="stylesheet" href="/styles.css?v=c4ac0d0eb8">
+<link rel="stylesheet" href="/labs/fleet/demo.css?v=eac619e2ad"><script defer src="/labs/fleet/demo.js?v=b7d5a0c7a1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reloading data without duplicate trips","description":"I designed a Databricks ingestion prototype that replaces a month of taxi trips on rerun and preserves revised economic releases.","url":"https://nicolas-bustamante-bejarano.github.io/fleetplan/","image":"https://nicolas-bustamante-bejarano.github.io/previews/taxi.jpg","author":{"@context":"https://schema.org","@type":"Person","name":"Nicolas Bustamante","jobTitle":"Data Engineer","url":"https://nicolas-bustamante-bejarano.github.io/","worksFor":{"@type":"Organization","name":"Zurich Insurance Canada"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Toronto Metropolitan University"},"sameAs":["https://www.linkedin.com/in/nicolas-bustamante-0443201a1/","https://github.com/nicolas-bustamante-bejarano"],"homeLocation":{"@type":"City","name":"Toronto, Canada"}}}</script>
+<script src="/site.js?v=032db18bd3" defer></script>
 </head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="container topbar">
@@ -34,10 +35,39 @@
 </div></header><main id="main" class="container detail">
  <div class="breadcrumb"><a href="/#work">Selected work</a><span>/</span>FleetPlan</div>
  <section class="casehead">
- <div><span class="org">Independent project</span><h1>Taxi trips and economic data</h1><p>I prototyped a Databricks pipeline that reloads taxi trip files without double-counting rides and keeps past economic releases intact.</p>
- <div class="actions">
- <button hidden class="btn outline copy" type="button"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 13.4a5.1 5.1 0 0 0 7.4.2l3-3a5 5 0 0 0-7-7l-2 2M14 10.6a5.1 5.1 0 0 0-7.4-.2l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span aria-live="polite">Copy link</span></button></div>
+ <div><span class="org">Ingestion prototype</span><h1>Reloading data without duplicate trips</h1><p>I designed a Databricks ingestion prototype that replaces a month of taxi trips on rerun and preserves revised economic releases.</p>
+ <div class="actions"><a class="btn primary" href="#demo"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5 20 12 6 20.5Z" /></svg>Try demo</a><a class="btn outline" target="_blank" rel="noopener noreferrer" href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/sql/fleetplan.sql"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>View SQL</a><button hidden class="btn outline copy" type="button"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 13.4a5.1 5.1 0 0 0 7.4.2l3-3a5 5 0 0 0-7-7l-2 2M14 10.6a5.1 5.1 0 0 0-7.4-.2l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span aria-live="polite">Copy link</span></button></div>
  <input hidden aria-label="Project link" readonly class="copy-fallback" value="https://nicolas-bustamante-bejarano.github.io/fleetplan/"></div><div class="cover"><img width="1200" height="800" src="/assets/taxi.webp" alt="Illustration of a yellow New York taxi viewed from above"  decoding="async"></div></section>
+ <div class="experiment"><section id="demo" class="demo lab fleet" aria-labelledby="fleet-title">
+  <h2 id="fleet-title">What happens on a rerun?</h2>
+  <p class="fleet-lead">Reload January’s taxi trips with a revised Consumer Price Index (CPI) release. Then try a file with a February pickup.</p>
+  <p class="fleet-note">Browser simulation with invented records. The SQL example runs separately in SQLite.</p>
+  <div class="fleet-controls" hidden>
+    <button type="button" class="btn primary" data-fleet-run="valid">Reload January</button>
+    <button type="button" class="btn outline" data-fleet-run="invalid">Try invalid file</button>
+  </div>
+  <div class="fleet-results" role="status" aria-atomic="true">
+    <p class="fleet-event"><strong id="fleet-state">Initial load</strong> <span id="fleet-reason">Two riders paid the same fare at the same time. Both trips count.</span></p>
+    <div class="fleet-tables">
+      <table>
+        <caption>January trips <span id="fleet-sum">3 trips · $48</span></caption>
+        <thead><tr><th scope="col">Pickup in NYC</th><th scope="col">Fare</th></tr></thead>
+        <tbody id="fleet-trips">
+          <tr><td>Jan 8, 08:30</td><td>$14</td></tr>
+          <tr><td>Jan 8, 08:30</td><td>$14</td></tr>
+          <tr><td>Jan 22, 17:15</td><td>$20</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>January CPI <span id="fleet-count">1 release</span></caption>
+        <thead><tr><th scope="col">Release date</th><th scope="col">Index</th></tr></thead>
+        <tbody id="fleet-history"><tr><td>Feb 12</td><td>319.1</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="fleet-logic">The loader checks the batch before writing. It replaces the complete month of trips and keeps each CPI release date once.</p>
+</section>
+<div class="refs" aria-label="Project resources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/nicolas-bustamante-bejarano/nicolas-bustamante-bejarano.github.io/blob/main/examples/sql/fleetplan.sql"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>SQL example and assertions</a><a download href="/examples/sql/fleetplan.sql"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zm0 0v6h6M8.5 12h7M8.5 16h5"/></svg>Download SQL</a></div></div>
  <div class="narrative"><aside><h2>Tools &amp; methods</h2><ul><li>Databricks</li><li>PySpark</li><li>Delta Lake</li><li>Unity Catalog</li><li>FRED</li></ul></aside>
  <div class="story"><section><h2>Two ways that data changes</h2><p>I wanted to study New York taxi activity alongside fuel prices and inflation. The first engineering question was how to reload trip files and economic releases without losing useful history.</p></section><section><h2>Reloading taxi trips</h2><p>I wrote PySpark notebooks to ingest monthly trip records from Parquet into Delta tables. The design replaces a month as a unit on rerun. That avoids doubling the month while preserving legitimate trips that happen to look identical.</p></section><section><h2>Keeping past releases</h2><p>Economic figures can change after publication. For the FRED gasoline and consumer price series, the design keeps successive releases as snapshots. The prototype covers ingestion and storage. Forecasting would be a separate step.</p></section></div></div>
- <div class="next"><a class="btn outline" href="/#work"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All work</a><a class="other" href="/policy-analytics/"><small>Next project</small>Self-service insurance analytics</a></div></main><footer><div class="container"><div class="footline"><a class="home" href="/" aria-label="Nicolas Bustamante, home"><svg viewBox="0 0 68 34" class="mark" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 2h7.1l14.3 19.1V2h7.1v30h-7.1L8.1 13v19H1zM32.5 2h13q10.6 0 10.6 8.1 0 4.4-4.1 6.1 5.7 1.3 5.7 7.2 0 8.6-11.2 8.6h-14zm7.1 5.8v6.1h5.9q3.6 0 3.6-3.1 0-3-3.9-3zm0 11.5v6.9h6.8q4.1 0 4.1-3.4 0-3.5-4.2-3.5z"/><circle cx="63.5" cy="28.5" r="3.7" fill="#bca6ff"/></svg></a><span>© 2026 Nicolas Bustamante</span></div><div class="footlinks"><a href="https://github.com/nicolas-bustamante-bejarano" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/nicolas-bustamante-0443201a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#top">Back to top</a></div></div></footer></body></html>
+ <div class="next"><a class="btn outline" href="/#work"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All work</a><a class="other" href="/market-replay/"><small>Next project</small>Market data replay</a></div></main><footer><div class="container"><div class="footline"><a class="home" href="/" aria-label="Nicolas Bustamante, home"><svg viewBox="0 0 68 34" class="mark" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 2h7.1l14.3 19.1V2h7.1v30h-7.1L8.1 13v19H1zM32.5 2h13q10.6 0 10.6 8.1 0 4.4-4.1 6.1 5.7 1.3 5.7 7.2 0 8.6-11.2 8.6h-14zm7.1 5.8v6.1h5.9q3.6 0 3.6-3.1 0-3-3.9-3zm0 11.5v6.9h6.8q4.1 0 4.1-3.4 0-3.5-4.2-3.5z"/><circle cx="63.5" cy="28.5" r="3.7" fill="#bca6ff"/></svg></a><span>© 2026 Nicolas Bustamante</span></div><div class="footlinks"><a href="https://github.com/nicolas-bustamante-bejarano" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/nicolas-bustamante-0443201a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#top">Back to top</a></div></div></footer></body></html>

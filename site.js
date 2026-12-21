@@ -40,9 +40,10 @@ if ($('.filters')) {
     let count=0
     for (const f of filters) f.setAttribute('aria-pressed', String(f.dataset.filter===group))
     for (const card of cards) {
-      card.hidden = group !== 'All' && card.dataset.group !== group
+      card.hidden = group !== 'All' && !card.dataset.group.split(' ').includes(group)
       if(!card.hidden) count++
     }
+    $('.projects').classList.toggle('filtered',group!=='All')
     if(announce) $('#notice').textContent = count+' projects shown'
   }
   $('.filters').hidden=false
@@ -73,27 +74,6 @@ if (copy) {
       copy.lastElementChild.textContent='Link selected'
     }
   }
-}
-
-if ($('.demo')) {
-  const prices = [102,104,104,103,105,107,106,108,109,108,107,104,103,105,103,100,101,102,104,105,104,106,107,110,109,108,110,112,111,113]
-  const slider=$('#cutoff')
-  function replay(){
-    const count=Number(slider.value)
-    const time='10:'+String(count).padStart(2,'0')
-    const known=prices.slice(0,count)
-    $('output').value=time
-    slider.setAttribute('aria-valuetext',time+', last close '+known.at(-1))
-    $('.plot').replaceChildren(...known.map(price=>{
-      const bar=document.createElement('b')
-      bar.style.height=((price-96)/18*100)+'%'
-      return bar
-    }))
-    $('#quote').textContent='Last close at '+time+' was $'+known.at(-1)+'. '+(count===prices.length?'All intervals are complete.':(prices.length-count)+' later '+(count===29?'interval is':'intervals are')+' hidden.')
-  }
-  $('.demo').hidden=false
-  slider.addEventListener('input',replay)
-  replay()
 }
 
 // Draw independent particles in depth over the still point-cloud artwork.
