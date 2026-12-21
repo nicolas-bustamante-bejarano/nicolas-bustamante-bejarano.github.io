@@ -1,0 +1,98 @@
+{
+  "question": "What is the total premium for all policies, and how much did we pay in claims?",
+  "cases": [
+    {
+      "id": "baseline",
+      "label": "Original policies",
+      "expected": {
+        "premium": 1800,
+        "paid": 500
+      },
+      "candidates": [
+        {
+          "id": "direct",
+          "label": "Direct join",
+          "premium": 2600,
+          "paid": 500,
+          "passed": false
+        },
+        {
+          "id": "distinct",
+          "label": "SUM(DISTINCT)",
+          "premium": 1300,
+          "paid": 500,
+          "passed": false
+        },
+        {
+          "id": "grouped",
+          "label": "Group claims first",
+          "premium": 1800,
+          "paid": 500,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "one_claim",
+      "label": "At most one claim per policy",
+      "expected": {
+        "premium": 1800,
+        "paid": 325
+      },
+      "candidates": [
+        {
+          "id": "direct",
+          "label": "Direct join",
+          "premium": 1800,
+          "paid": 325,
+          "passed": true
+        },
+        {
+          "id": "distinct",
+          "label": "SUM(DISTINCT)",
+          "premium": 1300,
+          "paid": 325,
+          "passed": false
+        },
+        {
+          "id": "grouped",
+          "label": "Group claims first",
+          "premium": 1800,
+          "paid": 325,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "unique_prices",
+      "label": "Different premiums for every policy",
+      "expected": {
+        "premium": 1900,
+        "paid": 500
+      },
+      "candidates": [
+        {
+          "id": "direct",
+          "label": "Direct join",
+          "premium": 2700,
+          "paid": 500,
+          "passed": false
+        },
+        {
+          "id": "distinct",
+          "label": "SUM(DISTINCT)",
+          "premium": 1900,
+          "paid": 500,
+          "passed": true
+        },
+        {
+          "id": "grouped",
+          "label": "Group claims first",
+          "premium": 1900,
+          "paid": 500,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

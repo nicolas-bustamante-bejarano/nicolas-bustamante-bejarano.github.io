@@ -1,0 +1,55 @@
+.practice h1{font-size:clamp(3rem,5.4vw,4.6rem);text-wrap:balance}
+.practice .insight{margin-top:23px}
+.practice .e-intro>p:last-of-type{max-width:76ch}
+.decision{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(35px,6vw,86px);align-items:center;margin-top:30px}
+.decision-copy>div{padding:18px 0;border-top:1px solid var(--line)}
+.decision-copy>div:last-child{padding-bottom:0}
+.decision-copy h3{font-size:1.23rem;margin:0 0 6px}
+.scope-metrics{display:grid;gap:21px;border:1px solid #433958;border-radius:19px;padding:clamp(22px,3vw,44px);background:radial-gradient(130% 125% at 20% -20%,#302254,#12111b 84%);margin:0}
+.scope-metrics div{display:flex;flex-direction:column-reverse;gap:3px}
+.scope-metrics dd{margin:0;color:#d5c5ff;font-size:clamp(2rem,3.3vw,2.85rem);letter-spacing:-.045em;font-weight:550;line-height:1.1;font-variant-numeric:tabular-nums}
+.scope-metrics dt{color:#d2cfde;line-height:1.4}
+.check-sql h3{margin:.5em 0;max-width:36ch;line-height:1.21;text-wrap:balance}
+.check-sql h3+p{max-width:75ch}
+.variants{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 15px}
+.variants button{font-size:.94rem;min-height:44px;color:#e4dff2;border:1px solid #443c58;padding:8px 17px;border-radius:30px}
+.variants button:hover{background:#2a233e}
+.variants button[aria-pressed=true]{background:var(--accent);color:#130f22;font-weight:550}
+.check-sql table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:19px}
+.check-sql td,.check-sql th{padding:13px 0;border-bottom:1px solid #33303f;text-align:right;font-weight:450;line-height:1.35}
+.check-sql thead th{font-size:.94rem;color:var(--quiet)}
+.check-sql th:first-child{text-align:left}
+.check-sql tfoot>* *{border-bottom:0;color:#d8caf6;font-weight:600}
+.check-sql .correct{color:var(--mint)}
+.check-sql .incorrect{color:#ffbd9d}
+.check-sql .finding{padding:0 0 0 17px;border-left:2px solid var(--accent);max-width:75ch}
+.practice .conclusion{margin-top:26px;max-width:78ch}
+.conclusion strong{font-weight:600;display:block;color:var(--fg);margin-bottom:4px}
+@media(max-width:740px){
+ .practice h1{font-size:clamp(2.28rem,9vw,3.35rem)}
+ .decision{grid-template-columns:1fr;gap:23px}
+ .scope-metrics{gap:16px;padding:20px}
+ .scope-metrics div{display:grid;grid-template-columns:1fr 1.45fr;align-items:center;gap:12px}
+ .scope-metrics dt{font-size:.93rem;grid-column:2;grid-row:1}
+ .scope-metrics dd{grid-column:1;grid-row:1;font-size:clamp(1.6rem,6.7vw,2.15rem)}
+ .check-sql{padding:20px 16px 13px}
+ .check-sql td,.check-sql th{font-size:.92rem}
+ .check-sql thead th{font-size:.86rem}
+ .check-sql th:first-child{max-width:11ch;overflow-wrap:anywhere}
+ .check-sql td,.check-sql th:not(:first-child){padding-left:8px}
+ .variants{gap:7px;display:grid;grid-template-columns:1fr 1fr}
+ .variants button{padding:6px 4px;font-size:.9rem}
+ .variants button:last-child{grid-column:span 2}
+}
+@media(max-width:410px){
+ .check-sql td,.check-sql th,.check-sql thead th{font-size:clamp(.76rem,3.5vw,.87rem);letter-spacing:-.02em}
+ .check-sql{padding-inline:11px}
+ .check-sql td,.check-sql th:not(:first-child){padding-left:5px}
+ .scope-metrics{padding:16px;gap:18px}
+ .variants button{font-size:.84rem}
+ .practice .eyebrow{font-size:.82rem}
+ .practice .next{gap:14px}
+ .practice .other{font-size:1rem}
+ .practice .next .btn{padding-inline:13px}
+}
+

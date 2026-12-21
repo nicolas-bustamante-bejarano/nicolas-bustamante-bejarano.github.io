@@ -41,7 +41,11 @@ if ($('.filters')) {
     for (const f of filters) f.setAttribute('aria-pressed', String(f.dataset.filter===group))
     for (const card of cards) {
       card.hidden = group !== 'All' && !card.dataset.group.split(' ').includes(group)
-      if(!card.hidden) count++
+      if (!card.hidden) {
+        card.classList.toggle('featured', count < 4)
+        card.classList.toggle('compact', count >= 4)
+        count++
+      }
     }
     $('.projects').classList.toggle('filtered',group!=='All')
     if(announce) $('#notice').textContent = count+' projects shown'
