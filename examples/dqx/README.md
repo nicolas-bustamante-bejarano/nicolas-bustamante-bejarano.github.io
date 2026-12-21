@@ -1,6 +1,8 @@
 # Financial reporting checks with Databricks Labs DQX
 
-The four examples use invented policy records and integer cents. This is a portfolio exercise with a local reference implementation and a separate Spark implementation. It contains no production code, data or configuration.
+I built a framework with Databricks Labs DQX at Zurich Canada. Our team uses it across all of our data pipelines. These public examples illustrate statutory reporting and financial controls with sample policies and integer cents. They contain no employer code, data or configuration.
+
+The [recovery drill](RECOVERY.md) shows how a failed write affects the report readers can see.
 
 ## Run the reference locally
 
@@ -8,7 +10,7 @@ From the root of this repository, use Python 3.10 or newer.
 
 ```sh
 cd examples/dqx
-python3 -m unittest -v
+python3 -m unittest -v test_quality
 python3 quality.py
 ```
 
@@ -23,7 +25,9 @@ The first command after changing directories checks nine cases. The second print
 
 ## Try the Spark implementation
 
-The Spark integration has **not been run in a Databricks workspace**. To perform the integration check, place `quality.py` alongside a notebook in a compatible Databricks environment. Install `databricks-labs-dqx==0.17.2` on that environment. Use an existing Spark session with standard workspace authentication.
+For a standalone Spark run with Java 17 and Python 3.12, install the [dependencies](../requirements.txt) in a fresh environment and run `python check_spark.py` from this folder. Only the workspace client is mocked. The DQX checks and Spark SQL execute in the local engine.
+
+To run the comparison in Databricks, place `quality.py` alongside a notebook in a compatible Databricks environment. Install `databricks-labs-dqx==0.17.2` on that environment. Use an existing Spark session with standard workspace authentication.
 
 ```python
 from quality import verify_spark

@@ -1,0 +1,2 @@
+pyspark[sql,connect]==4.0.1
+databricks-labs-dqx==0.17.2

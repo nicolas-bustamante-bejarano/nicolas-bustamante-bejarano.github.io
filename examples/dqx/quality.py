@@ -1,4 +1,4 @@
-"""Illustrative batch gate using fictional records. No tables are read or written.
+"""Public reporting example using sample records. No tables are read or written.
 
 python3 quality.py                     # standard-library reference
 In Databricks with the DQX library installed, call verify_spark(spark).
